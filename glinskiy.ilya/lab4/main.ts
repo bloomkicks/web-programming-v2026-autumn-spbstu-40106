@@ -1,4 +1,4 @@
-import { Car, CarList } from './model.js';
+import {Car, CarList} from './model.js';
 
 const STORAGE_ID = 'LAB4-CARS';
 
@@ -48,7 +48,7 @@ class Render {
   }
 
   async delay() {
-    await (new Promise((resolve) => setTimeout(resolve, 300)));
+    await new Promise((resolve) => setTimeout(resolve, 300));
   }
 
   render() {
@@ -135,21 +135,21 @@ class Render {
 
   async handleAddCar(car: Car) {
     this.carList.add(car);
-    await this.delay()
+    await this.delay();
 
     this.render();
   }
 
   async handleDeleteCar(id: string) {
     this.carList.remove(id);
-    await this.delay()
+    await this.delay();
 
     this.render();
   }
 
   async handleRemoveOwner(id: string, owner: string) {
     this.carList.removeOwner(id, owner);
-    await this.delay()
+    await this.delay();
 
     this.render();
   }
@@ -160,7 +160,7 @@ class Render {
       return;
     }
 
-    await this.delay()
+    await this.delay();
     this.carList.addOwner(id, owner);
     this.render();
   }

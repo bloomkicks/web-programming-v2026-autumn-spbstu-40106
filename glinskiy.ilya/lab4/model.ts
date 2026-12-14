@@ -111,4 +111,19 @@ class CarList {
   }
 }
 
+export function groupByMake(cars: Car[]): Record<string, Car[]> {
+  return cars.reduce(
+    (tally, cur) => {
+      if (!tally[cur.make]) {
+        tally[cur.make] = [cur];
+      } else {
+        tally[cur.make].push(cur);
+      }
+
+      return tally;
+    },
+    {} as Record<string, Car[]>,
+  );
+}
+
 export {Car, CarList};
