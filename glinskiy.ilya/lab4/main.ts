@@ -1,4 +1,4 @@
-import {Car, CarList} from './model.js';
+import { Car, CarList } from './model.js';
 
 const STORAGE_ID = 'LAB4-CARS';
 
@@ -47,7 +47,11 @@ class Render {
     this.render();
   }
 
-  async render() {
+  async delay() {
+    await (new Promise((resolve) => setTimeout(resolve, 300)));
+  }
+
+  render() {
     const list = getElement<HTMLElement>('[data-testid="entity-list"]');
     list.replaceChildren();
 
@@ -55,7 +59,6 @@ class Render {
       list.appendChild(this.createCard(car));
     }
 
-    await new Promise((resolve) => setTimeout(resolve, 1000));
     this.save();
   }
 
@@ -130,27 +133,34 @@ class Render {
     return newCard;
   }
 
-  handleAddCar(car: Car) {
+  async handleAddCar(car: Car) {
     this.carList.add(car);
+    await this.delay()
+
     this.render();
   }
 
-  handleDeleteCar(id: string) {
+  async handleDeleteCar(id: string) {
     this.carList.remove(id);
+    await this.delay()
+
     this.render();
   }
 
-  handleRemoveOwner(id: string, owner: string) {
+  async handleRemoveOwner(id: string, owner: string) {
     this.carList.removeOwner(id, owner);
+    await this.delay()
+
     this.render();
   }
 
-  handleAddOwner(id: string | undefined, owner: string) {
+  async handleAddOwner(id: string | undefined, owner: string) {
     if (!id) {
       alert('Что-то пошло не так! Неправильный id');
       return;
     }
 
+    await this.delay()
     this.carList.addOwner(id, owner);
     this.render();
   }
