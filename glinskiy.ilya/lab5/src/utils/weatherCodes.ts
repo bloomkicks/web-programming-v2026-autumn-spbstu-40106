@@ -22,5 +22,6 @@ export function getWeatherDescription(code: number): string {
     96: 'Гроза с градом',
     99: 'Сильная гроза с градом',
   };
+
   return map[code] ?? 'Неизвестно';
 }
