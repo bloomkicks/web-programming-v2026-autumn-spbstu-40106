@@ -64,51 +64,6 @@ class CarList {
   get cars(): Car[] {
     return [...this.#cars];
   }
-
-  groupByMake(): Record<string, Car[]> {
-    return this.#cars.reduce(
-      (tally, cur) => {
-        if (!tally[cur.make]) {
-          tally[cur.make] = [cur];
-        } else {
-          tally[cur.make].push(cur);
-        }
-
-        return tally;
-      },
-      {} as Record<string, Car[]>,
-    );
-  }
-
-  getUniqueOwners(): string[] {
-    const allOwners = this.#cars.map((car) => car.owners).flat();
-    return [...new Set(allOwners)];
-  }
-
-  groupByOwnerCount(): Record<string, Car[]> {
-    return this.#cars.reduce(
-      (tally, cur) => {
-        if (!tally[cur.ownerCount]) {
-          tally[cur.ownerCount] = [cur];
-        } else {
-          tally[cur.ownerCount].push(cur);
-        }
-
-        return tally;
-      },
-      {} as Record<string, Car[]>,
-    );
-  }
-
-  findCarByOwner(owner: string): Car | undefined {
-    return this.#cars.find((car) => car.owners.includes(owner));
-  }
-
-  getModelsOfMake(make: string): string[] {
-    return this.#cars
-      .filter((car) => car.make === make)
-      .map((car) => car.model);
-  }
 }
 
 export function groupCarsByMake(cars: Car[]): Record<string, Car[]> {
@@ -150,8 +105,8 @@ export function findCarsByOwner(cars: Car[], owner: string): Car | undefined {
   return cars.find((car) => car.owners.includes(owner));
 }
 
-export function getModelsOfMake(cars: Car[], make: string): string[] {
+export function findModelsByMake(cars: Car[], make: string): string[] {
   return cars.filter((car) => car.make === make).map((car) => car.model);
 }
 
-export {Car, CarList};
+export { Car, CarList };
