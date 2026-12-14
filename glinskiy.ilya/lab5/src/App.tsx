@@ -3,30 +3,35 @@ import {useWeather} from './hooks/useWeather';
 import {SearchBar} from './components/SearchBar';
 import {CurrentWeather} from './components/CurrentWeather';
 import {Forecast} from './components/Forecast';
-import type {City} from './api/weather';
+import {MOCK_CITIES, resolveCity, type City} from './api/weather';
+import {} from './api/weather';
 import './styles.css';
-
-const DEFAULT_CITY: City = {
-  id: 498817,
-  name: 'Санкт-Петербург',
-  latitude: 59.93863,
-  longitude: 30.31413,
-  country: 'Россия',
-};
 
 const DAY_OPTIONS = [1, 3, 7] as const;
 
 export const App = () => {
-  const [city, setCity] = useState<City>(DEFAULT_CITY);
+  const [inputCity, setInputCity] = useState('');
+  const [city, setCity] = useState<City>(MOCK_CITIES[0]);
   const [days, setDays] = useState<number>(3);
   const {current, daily, loading, error} = useWeather(city, days);
+
+  const handleSubmit = async () => {
+    const found = await resolveCity(inputCity);
+    if (found) {
+      setCity(found);
+    }
+  };
 
   return (
     <div className="app">
       <div className="container">
         <header className="header">
           <h1>Прогноз погоды</h1>
-          <SearchBar onSelect={setCity} />
+          <SearchBar
+            value={inputCity}
+            onChange={setInputCity}
+            onSubmit={handleSubmit}
+          />
         </header>
 
         {error && <div className="error">{error}</div>}

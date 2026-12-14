@@ -8,7 +8,7 @@ interface Props {
 
 export function CurrentWeather({data, cityName}: Props) {
   return (
-    <section className="card">
+    <section className="card" data-testid="weather-current">
       <h2 className="city">{cityName}</h2>
       <div className="current">
         <span className="temp">{Math.round(data.temperature)}°</span>

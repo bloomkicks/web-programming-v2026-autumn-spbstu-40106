@@ -20,7 +20,7 @@ export function Forecast({data}: Props) {
 
   return (
     <section>
-      <div className="forecast">
+      <div className="forecast" data-testid="weather-forecast">
         {data.map((day) => (
           <div key={day.time} className="day">
             <p className="date">{formatDate(day.time)}</p>

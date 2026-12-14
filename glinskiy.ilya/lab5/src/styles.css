@@ -37,6 +37,7 @@ h1 {
 }
 
 .search {
+  display: flex;
   position: relative;
   width: 100%;
   max-width: 420px;
@@ -84,7 +85,22 @@ h1 {
   color: #fff;
 }
 
-.search li button {
+.search button {
+  padding: 0.5rem 1rem;
+  margin-left: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.search button:hover {
+  background: #1d4ed8;
+}
+
+/* .search li button {
   width: 100%;
   padding: 0.5rem 1rem;
   text-align: left;
@@ -96,7 +112,7 @@ h1 {
 
 .search li button:hover {
   background: #eff6ff;
-}
+} */
 
 .card {
   background: #fff;
