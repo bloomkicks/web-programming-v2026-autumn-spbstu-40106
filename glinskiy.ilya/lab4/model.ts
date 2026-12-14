@@ -126,4 +126,32 @@ export function groupCarsByMake(cars: Car[]): Record<string, Car[]> {
   );
 }
 
+export function getUniqueOwners(cars: Car[]): string[] {
+  const allOwners = cars.map((car) => car.owners).flat();
+  return [...new Set(allOwners)];
+}
+
+export function groupCarsByOwnerCount(cars: Car[]): Record<string, Car[]> {
+  return cars.reduce(
+    (tally, cur) => {
+      if (!tally[cur.ownerCount]) {
+        tally[cur.ownerCount] = [cur];
+      } else {
+        tally[cur.ownerCount].push(cur);
+      }
+
+      return tally;
+    },
+    {} as Record<string, Car[]>,
+  );
+}
+
+export function findCarByOwner(cars: Car[], owner: string): Car | undefined {
+  return cars.find((car) => car.owners.includes(owner));
+}
+
+export function getModelsOfMake(cars: Car[], make: string): string[] {
+  return cars.filter((car) => car.make === make).map((car) => car.model);
+}
+
 export {Car, CarList};
