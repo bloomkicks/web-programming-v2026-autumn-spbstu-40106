@@ -146,7 +146,7 @@ export function groupCarsByOwnerCount(cars: Car[]): Record<string, Car[]> {
   );
 }
 
-export function findCarByOwner(cars: Car[], owner: string): Car | undefined {
+export function findCarsByOwner(cars: Car[], owner: string): Car | undefined {
   return cars.find((car) => car.owners.includes(owner));
 }
 
