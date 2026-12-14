@@ -56,26 +56,33 @@
           <input type="text" name="owner" placeholder="Владелец..." required />
         </div>
         <div class="form-actions">
-          <button class="danger">Отмена</button>
+          <button type="button" class="danger">Отмена</button>
           <button type="submit">Добавить</button>
         </div>
       </form>
     </dialog>
     <template data-template="car-card">
-      <div class="card">
-        <h2 data-make></h2>
+      <div class="card" data-testid="entity-card">
+        <h2 data-make>Марка</h2>
         <p data-model></p>
         <div data-owners class="card-owners"></div>
         <div class="card-actions">
-          <button class="danger" data-delete>Удалить машину</button>
-          <button data-add-owner>Добавить владельца</button>
+          <button
+            type="button"
+            class="danger"
+            data-delete
+            data-testid="delete-entity"
+          >
+            Удалить машину
+          </button>
+          <button type="button" data-add-owner>Добавить владельца</button>
         </div>
       </div>
     </template>
     <template data-template="car-card-owners">
       <div class="card-owner">
         <p data-owner></p>
-        <button data-owner-delete class="danger">Удалить</button>
+        <button type="button" data-owner-delete class="danger">Удалить</button>
       </div>
     </template>
     <script type="module" src="main.js"></script>

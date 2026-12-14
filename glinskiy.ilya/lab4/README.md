@@ -6,7 +6,7 @@
 
 ## Реализация
 
-Классы Car, Cars, Render
+Классы Car, Cars, Render.
 
 ## Запуск
 

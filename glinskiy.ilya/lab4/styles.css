@@ -37,7 +37,7 @@ button {
   cursor: pointer;
 }
 
-button.danger {
+.danger {
   background-color: var(--clr-white);
   border: 2px solid var(--clr-secondary);
 }
@@ -46,7 +46,7 @@ button:hover {
   background-color: var(--clr-primary-hover);
 }
 
-button.danger:hover {
+.danger:hover {
   background-color: var(--clr-white);
   border-color: var(--clr-secondary-hover);
 }
@@ -55,7 +55,8 @@ input {
   padding: 8px;
   border-radius: 4px;
   border: none;
-  box-shadow: 0px 0.5px 1px #10101030;
+
+  /* box-shadow: 0px 0.5px 1px #10101030; */
 }
 
 .form {
@@ -91,7 +92,8 @@ input {
   background-color: var(--clr-white);
   border-radius: 16px;
   padding: 12px 16px;
-  box-shadow: 0px 1px 2px #10101030;
+
+  /* box-shadow: 0px 1px 2px #10101030; */
 }
 
 .card > *:not(:last-child) {

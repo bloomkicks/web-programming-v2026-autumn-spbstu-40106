@@ -1,5 +1,3 @@
-// Экспортируйте класс и функции коллекций с именами из контракта вашего варианта.
-
 class Car {
   id: string;
   make: string;
@@ -10,15 +8,15 @@ class Car {
     this.make = make;
     this.model = model;
     this.#owners = [...owners];
-    this.id = make + model + Math.random().toString()
+    this.id = make + model + Math.random().toString();
   }
 
   addOwner(newOwner: string): void {
-    this.#owners.push(newOwner)
+    this.#owners.push(newOwner);
   }
 
   removeOwner(owner: string): void {
-    this.#owners = this.#owners.filter(curOwner => curOwner !== owner)
+    this.#owners = this.#owners.filter((curOwner) => curOwner !== owner);
   }
 
   get owners(): string[] {
@@ -26,12 +24,17 @@ class Car {
   }
 
   get ownerCount(): number {
-    return this.#owners.length
+    return this.#owners.length;
   }
 
   toJSON(): string {
-    const formatted = { id: this.id, make: this.make, model: this.model, owners: this.#owners }
-    return JSON.stringify(formatted)
+    const formatted = {
+      id: this.id,
+      make: this.make,
+      model: this.model,
+      owners: this.#owners,
+    };
+    return JSON.stringify(formatted);
   }
 }
 
@@ -47,60 +50,65 @@ class CarList {
   }
 
   remove(id: string) {
-    this.#cars = this.#cars.filter(car => car.id !== id);
+    this.#cars = this.#cars.filter((car) => car.id !== id);
   }
 
   addOwner(id: string, owner: string) {
-    this.#cars.find(car => car.id === id)?.addOwner(owner)
+    this.#cars.find((car) => car.id === id)?.addOwner(owner);
   }
 
   removeOwner(id: string, owner: string) {
-    this.#cars.find(car => car.id === id)?.removeOwner(owner)
+    this.#cars.find((car) => car.id === id)?.removeOwner(owner);
   }
 
   get cars(): Car[] {
-    return [...this.#cars]
+    return [...this.#cars];
   }
 
   groupByMake(): Record<string, Car[]> {
-    return this.#cars.reduce((tally, cur) => {
-      if (!tally[cur.make]) {
-        tally[cur.make] = [cur]
-      }
-      else {
-        tally[cur.make].push(cur)
-      }
+    return this.#cars.reduce(
+      (tally, cur) => {
+        if (!tally[cur.make]) {
+          tally[cur.make] = [cur];
+        } else {
+          tally[cur.make].push(cur);
+        }
 
-      return tally;
-    }, {} as Record<string, Car[]>)
+        return tally;
+      },
+      {} as Record<string, Car[]>,
+    );
   }
 
   getUniqueOwners(): string[] {
-    const allOwners = this.#cars.map(car => car.owners).flat()
-    return [...(new Set(allOwners))]
+    const allOwners = this.#cars.map((car) => car.owners).flat();
+    return [...new Set(allOwners)];
   }
 
   groupByOwnerCount(): Record<string, Car[]> {
-    return this.#cars.reduce((tally, cur) => {
-      if (!tally[cur.ownerCount]) {
-        tally[cur.ownerCount] = [cur]
-      }
-      else {
-        tally[cur.ownerCount].push(cur)
-      }
+    return this.#cars.reduce(
+      (tally, cur) => {
+        if (!tally[cur.ownerCount]) {
+          tally[cur.ownerCount] = [cur];
+        } else {
+          tally[cur.ownerCount].push(cur);
+        }
 
-      return tally;
-    }, {} as Record<string, Car[]>)
+        return tally;
+      },
+      {} as Record<string, Car[]>,
+    );
   }
 
   findCarByOwner(owner: string): Car | undefined {
-    return this.#cars.find(car => car.owners.includes(owner))
+    return this.#cars.find((car) => car.owners.includes(owner));
   }
 
   getModelsOfMake(make: string): string[] {
-    return this.#cars.filter(car => car.make === make).map(car => car.model)
+    return this.#cars
+      .filter((car) => car.make === make)
+      .map((car) => car.model);
   }
 }
 
-
-export { Car, CarList };
+export {Car, CarList};
