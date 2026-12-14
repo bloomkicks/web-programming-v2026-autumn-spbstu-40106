@@ -109,4 +109,4 @@ export function findModelsByMake(cars: Car[], make: string): string[] {
   return cars.filter((car) => car.make === make).map((car) => car.model);
 }
 
-export { Car, CarList };
+export {Car, CarList};
